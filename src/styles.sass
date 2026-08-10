@@ -1,1 +1,50 @@
-/* You can add global styles to this file, and also import other style files */
+/* Tokens + reset global — tema dark / rosa / pixel */
+
+:root
+  --bg: #0c080b
+  --surface: #161016
+  --surface-accent: #24141e
+  --border: #3d2c38
+  --shadow: #040206
+  --text: #f7ecf2
+  --text-muted: #a8929c
+  --accent: #ff4d9a
+  --accent-muted: #c43d78
+  --accent-glow: #ff4d9a66
+  --font-pixel: "Press Start 2P", monospace
+  --font-body: "IBM Plex Sans", system-ui, sans-serif
+
+*, *::before, *::after
+  box-sizing: border-box
+
+html, body
+  margin: 0
+  min-height: 100%
+  background: var(--bg)
+  color: var(--text)
+  font-family: var(--font-body)
+  font-size: 16px
+  -webkit-font-smoothing: antialiased
+
+body
+  background-color: var(--bg)
+  background-image: radial-gradient(ellipse 90% 55% at 50% -10%, #2a1422 0%, transparent 55%), radial-gradient(ellipse 40% 30% at 90% 20%, #ff4d9a14 0%, transparent 50%), repeating-linear-gradient(0deg, transparent, transparent 3px, #00000014 3px, #00000014 6px)
+  background-attachment: fixed
+
+::selection
+  background: color-mix(in srgb, var(--accent) 45%, transparent)
+  color: #fff
+
+button, input, a
+  font: inherit
+
+::-webkit-scrollbar
+  width: 10px
+  height: 10px
+
+::-webkit-scrollbar-track
+  background: #120c14
+
+::-webkit-scrollbar-thumb
+  background: var(--accent-muted)
+  border: 2px solid #120c14
