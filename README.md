@@ -1,59 +1,86 @@
-# DevKit
+# devKit
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.6.
+<p align="center">
+  <strong>Build your Linux environment in one click.</strong><br />
+  Filter by area · search · pick stacks · generate a Bash script for Ubuntu.
+</p>
 
-## Development server
+<p align="center">
+  <a href="https://lcs-marinho.github.io/devKit/"><img src="https://img.shields.io/badge/demo-GitHub%20Pages-e91e8c?style=flat-square" alt="Demo" /></a>
+  <a href="https://angular.dev/"><img src="https://img.shields.io/badge/Angular-20-dd0031?style=flat-square&logo=angular&logoColor=white" alt="Angular" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.9-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /></a>
+  <img src="https://img.shields.io/badge/Ubuntu-Bash-E95420?style=flat-square&logo=ubuntu&logoColor=white" alt="Ubuntu" />
+</p>
 
-To start a local development server, run:
+<p align="center">
+  <img src="docs/preview.png" alt="devKit — area filters, search, and stack catalog" width="100%" />
+</p>
 
-```bash
-ng serve
-```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## What it is
 
-## Code scaffolding
+**devKit** is a Bash script generator for Ubuntu. Filter by area (Frontend, Backend, DevOps, Tools), search by name, pick what you need, and the app builds a single `script.sh` — ready to copy, download, and run.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Everything runs in the browser: no backend, no login.
 
-```bash
-ng generate component component-name
-```
+## How to use
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+1. Open [devKit](https://lcs-marinho.github.io/devKit/)
+2. Use the **tabs** only to filter the catalog (they do not select stacks)
+3. **Search** by name to find stacks quickly
+4. Check the stacks on the cards
+5. **Copy** or **download** `script.sh`
+6. On Ubuntu:
 
 ```bash
-ng test
+chmod +x script.sh
+./script.sh
 ```
 
-## Running end-to-end tests
+## Catalog
 
-For end-to-end (e2e) testing, run:
+| Area | Examples |
+| --- | --- |
+| **Shared** | Node.js (includes npm; appears in Frontend and Backend) |
+| **Frontend** | Angular CLI, React (Vite), Ionic |
+| **Backend** | SDKMAN (Temurin JDK 17/21/25, default 21), PHP + Composer (native/Docker), PostgreSQL (native/Docker) |
+| **DevOps** | Docker, Kubernetes (minikube or kind/Docker), AWS CLI (native/Docker), LocalStack (CLI or container) |
+| **Tools** | VS Code, Cursor, IntelliJ, Sublime, Claude Code, GitHub Copilot, OpenCode, DBeaver, pgAdmin 4 (desktop/Docker), Insomnia, Postman, Bruno, Logseq (MD 0.10.15 or DB), Obsidian (native/Via Docker), Capacities, Zsh (+ Oh My Zsh/plugins), Fish (+ Fisher/plugins) |
+
+Catalog files live in `src/app/data/stacks/` — one per area plus `shared` for common stacks.
+
+Card extras (after selecting):
+- **Plugins / frameworks** — e.g. Oh My Zsh and plugins for Zsh; Fisher and plugins for Fish
+- **Install mode** — on machine or Via Docker (when the stack provides `scriptDocker`)
+- **Versions** — e.g. JDK 17/21/25 via SDKMAN; Logseq MD vs DB
+
+## Run locally
 
 ```bash
-ng e2e
+npm install
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Open [http://localhost:4200](http://localhost:4200).
 
-## Additional Resources
+### Useful scripts
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Command | Description |
+| --- | --- |
+| `npm start` | Dev server |
+| `npm run build` | Production build |
+| `npm run build:gh` | GitHub Pages build (`baseHref` `/devKit/`) |
+| `npm test` | Unit tests |
+
+## Tech stack
+
+- Angular 20 + TypeScript
+- Client-side script generation (`script-generator`)
+- Modular catalog by area (`data/stacks/*`)
+- Track filter + name search
+- Pixel / typewriter UI (Press Start 2P + IBM Plex Sans)
+
+## License
+
+Personal / educational use. Generated scripts are the responsibility of whoever runs them — review before using `sudo`.
