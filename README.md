@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://lcs-marinho.github.io/devKit/"><img src="https://img.shields.io/badge/demo-GitHub%20Pages-e91e8c?style=flat-square" alt="Demo" /></a>
+  <a href="https://lcs-marinho.github.io/devKit_/"><img src="https://img.shields.io/badge/demo-GitHub%20Pages-e91e8c?style=flat-square" alt="Demo" /></a>
   <a href="https://angular.dev/"><img src="https://img.shields.io/badge/Angular-20-dd0031?style=flat-square&logo=angular&logoColor=white" alt="Angular" /></a>
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.9-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /></a>
   <img src="https://img.shields.io/badge/Ubuntu-Bash-E95420?style=flat-square&logo=ubuntu&logoColor=white" alt="Ubuntu" />
@@ -26,7 +26,7 @@ Everything runs in the browser: no backend, no login.
 
 ## How to use
 
-1. Open [devKit](https://lcs-marinho.github.io/devKit/)
+1. Open [devKit](https://lcs-marinho.github.io/devKit_/)
 2. Use the **tabs** only to filter the catalog (they do not select stacks)
 3. **Search** by name to find stacks quickly
 4. Check the stacks on the cards
@@ -70,7 +70,7 @@ Open [http://localhost:4200](http://localhost:4200).
 | --- | --- |
 | `npm start` | Dev server |
 | `npm run build` | Production build |
-| `npm run build:gh` | GitHub Pages build (`baseHref` `/devKit/`) |
+| `npm run build:gh` | GitHub Pages build (`baseHref` `/devKit_/`) |
 | `npm test` | Unit tests |
 
 ## Tech stack

@@ -48,7 +48,7 @@
                 }
               ],
               "outputHashing": "all",
-              "baseHref": "/devKit/"
+              "baseHref": "/devKit_/"
             },
             "development": {
               "optimization": false,

@@ -30,7 +30,7 @@ jobs:
 
       - name: Build
         # Projeto Angular: "devKit" (angular.json). Angular 20 → saída em dist/devKit/browser
-        run: npm run build -- --base-href /devKit/
+        run: npm run build -- --base-href /devKit_/
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
