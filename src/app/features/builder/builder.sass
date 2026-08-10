@@ -1,0 +1,211 @@
+:host
+  display: block
+  min-height: 100vh
+
+.builder
+  width: min(100%, 1680px)
+  margin: 0 auto
+  padding: 1.25rem clamp(1rem, 2.2vw, 2rem) 2.5rem
+
+.hero
+  display: grid
+  grid-template-columns: minmax(0, 1fr) auto
+  align-items: center
+  gap: clamp(1rem, 3vw, 2.5rem)
+  margin-bottom: 1.35rem
+  padding: clamp(1.1rem, 2vw, 1.75rem) clamp(1.1rem, 2vw, 2rem)
+  background: linear-gradient(135deg, #1c1018 0%, #120c14 48%, #22101c 100%)
+  border: 3px solid var(--border)
+  box-shadow: 8px 8px 0 var(--shadow)
+  position: relative
+  overflow: hidden
+
+  &::after
+    content: ""
+    position: absolute
+    inset: 0
+    background: repeating-linear-gradient(0deg, transparent, transparent 3px, #ff4d9a08 3px, #ff4d9a08 6px)
+    pointer-events: none
+
+.hero__copy
+  position: relative
+  z-index: 1
+  min-width: 0
+
+.hero__brand
+  margin: 0 0 0.85rem
+  min-height: 2rem
+
+.hero__title
+  margin: 0 0 0.9rem
+  min-height: 1.6rem
+
+.hero__lead
+  margin: 0
+  max-width: 52ch
+  min-height: 3.2rem
+
+.hero__art
+  position: relative
+  z-index: 1
+  justify-self: end
+
+.filters
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  justify-content: space-between
+  gap: 0.85rem 1.25rem
+  margin-bottom: 1.5rem
+
+.filters__tabs
+  display: flex
+  flex-wrap: wrap
+  gap: 0.5rem
+
+.tab
+  padding: 0.55rem 0.85rem
+  font-family: var(--font-pixel)
+  font-size: 0.42rem
+  letter-spacing: 0.02em
+  color: var(--text-muted)
+  background: var(--surface)
+  border: 3px solid var(--border)
+  box-shadow: 3px 3px 0 var(--shadow)
+  cursor: pointer
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease, box-shadow 0.12s ease, transform 0.12s ease
+
+  &:hover
+    border-color: var(--accent-muted)
+    color: var(--text)
+    transform: translate(-1px, -1px)
+    box-shadow: 4px 4px 0 var(--shadow)
+
+  &--active
+    color: var(--accent)
+    border-color: var(--accent)
+    background: var(--surface-accent)
+    box-shadow: 3px 3px 0 var(--accent-glow)
+
+.search
+  display: flex
+  flex-direction: column
+  gap: 0.35rem
+  min-width: min(100%, 280px)
+  flex: 1 1 220px
+  max-width: 360px
+
+.search__label
+  font-family: var(--font-pixel)
+  font-size: 0.38rem
+  color: var(--text-muted)
+
+.search__input
+  width: 100%
+  padding: 0.7rem 0.85rem
+  color: var(--text)
+  background: var(--surface)
+  border: 3px solid var(--border)
+  box-shadow: 3px 3px 0 var(--shadow)
+  outline: none
+  transition: border-color 0.18s ease, box-shadow 0.12s ease
+
+  &::placeholder
+    color: var(--text-muted)
+
+  &:focus
+    border-color: var(--accent)
+    box-shadow: 3px 3px 0 var(--accent-glow)
+
+.catalog__empty
+  margin: 0 0 1rem
+  padding: 1rem 1.1rem
+  color: var(--text-muted)
+  background: var(--surface)
+  border: 3px dashed var(--border)
+
+.layout
+  display: grid
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 0.85fr)
+  gap: 1.35rem
+  align-items: start
+
+.track
+  margin-bottom: 1.5rem
+
+  &:last-child
+    margin-bottom: 0
+
+.track__head
+  display: flex
+  align-items: center
+  gap: 0.65rem
+  margin-bottom: 0.75rem
+  padding-bottom: 0.45rem
+  border-bottom: 2px solid var(--border)
+
+  h2
+    margin: 0
+    font-family: var(--font-pixel)
+    font-size: 0.7rem
+    color: var(--text)
+
+.track__count
+  font-family: var(--font-pixel)
+  font-size: 0.4rem
+  padding: 0.28rem 0.4rem
+  color: var(--accent)
+  border: 2px solid var(--accent-muted)
+
+.catalog__grid
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr))
+  gap: 0.75rem
+
+.sidebar
+  position: sticky
+  top: 0.85rem
+  align-self: start
+
+.footer
+  display: flex
+  justify-content: space-between
+  gap: 1rem
+  margin-top: 2rem
+  padding-top: 1rem
+  border-top: 2px dashed var(--border)
+  font-family: var(--font-pixel)
+  font-size: 0.42rem
+  color: var(--text-muted)
+
+  a
+    color: var(--accent)
+    text-decoration: none
+
+    &:hover
+      text-decoration: underline
+
+@media (max-width: 1100px)
+  .layout
+    grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr)
+
+@media (max-width: 900px)
+  .hero
+    grid-template-columns: 1fr
+
+  .hero__art
+    justify-self: start
+
+  .filters
+    flex-direction: column
+    align-items: stretch
+
+  .search
+    max-width: none
+
+  .layout
+    grid-template-columns: 1fr
+
+  .sidebar
+    position: static
+    order: -1

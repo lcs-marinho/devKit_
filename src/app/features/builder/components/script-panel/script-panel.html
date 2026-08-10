@@ -1,0 +1,27 @@
+<aside class="panel" [class.panel--flash]="flash()" aria-label="Generated Bash script">
+  <header class="panel__head">
+    <div>
+      <p class="panel__eyebrow">script.sh</p>
+      <h2 class="panel__title">Your setup</h2>
+    </div>
+    <span class="panel__count">{{ count() }} stack{{ count() === 1 ? '' : 's' }}</span>
+  </header>
+
+  <div class="panel__actions">
+    <button type="button" class="btn btn--primary" (click)="copy()" [disabled]="count() === 0">
+      @switch (copyState()) {
+        @case ('ok') { Copied ✓ }
+        @case ('err') { Failed }
+        @default { Copy }
+      }
+    </button>
+    <button type="button" class="btn" (click)="downloadScript()" [disabled]="count() === 0">
+      Download
+    </button>
+    <button type="button" class="btn btn--ghost" (click)="clear()" [disabled]="count() === 0">
+      Clear
+    </button>
+  </div>
+
+  <pre class="panel__code" [class.panel__code--anim]="flash()"><code>{{ script() }}</code></pre>
+</aside>

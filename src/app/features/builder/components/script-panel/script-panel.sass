@@ -1,0 +1,112 @@
+:host
+  display: block
+  height: 100%
+
+.panel
+  display: flex
+  flex-direction: column
+  gap: 0.85rem
+  height: calc(100vh - 2rem)
+  min-height: 32rem
+  max-height: calc(100vh - 1.5rem)
+  padding: 1.1rem
+  background: var(--surface)
+  border: 3px solid var(--border)
+  box-shadow: 6px 6px 0 var(--shadow)
+  transition: border-color 0.25s ease, box-shadow 0.25s ease
+
+  &--flash
+    border-color: var(--accent)
+    box-shadow: 6px 6px 0 var(--accent-glow)
+
+.panel__head
+  display: flex
+  align-items: flex-start
+  justify-content: space-between
+  gap: 0.75rem
+
+.panel__eyebrow
+  margin: 0
+  font-family: var(--font-pixel)
+  font-size: 0.45rem
+  color: var(--accent)
+  letter-spacing: 0.08em
+
+.panel__title
+  margin: 0.35rem 0 0
+  font-family: var(--font-pixel)
+  font-size: 0.85rem
+  color: var(--text)
+
+.panel__count
+  font-family: var(--font-pixel)
+  font-size: 0.45rem
+  padding: 0.35rem 0.5rem
+  border: 2px solid var(--accent-muted)
+  color: var(--accent)
+
+.panel__actions
+  display: flex
+  flex-wrap: wrap
+  gap: 0.5rem
+
+.btn
+  font-family: var(--font-pixel)
+  font-size: 0.5rem
+  padding: 0.55rem 0.75rem
+  border: 3px solid var(--border)
+  background: var(--bg)
+  color: var(--text)
+  cursor: pointer
+  box-shadow: 3px 3px 0 var(--shadow)
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, border-color 0.15s ease
+
+  &:hover:not(:disabled)
+    transform: translate(-1px, -1px)
+    box-shadow: 4px 4px 0 var(--shadow)
+
+  &:active:not(:disabled)
+    transform: translate(1px, 1px)
+    box-shadow: 1px 1px 0 var(--shadow)
+
+  &:disabled
+    opacity: 0.4
+    cursor: not-allowed
+
+  &--primary
+    background: var(--accent)
+    border-color: var(--accent)
+    color: #1a0a12
+
+  &--ghost
+    background: transparent
+
+.panel__code
+  flex: 1
+  margin: 0
+  padding: 0.95rem
+  overflow: auto
+  min-height: 0
+  background: #0d0a0f
+  border: 3px solid #2a2030
+  color: #e8dce4
+  font-family: ui-monospace, "Cascadia Code", "Fira Code", monospace
+  font-size: 0.74rem
+  line-height: 1.5
+  white-space: pre-wrap
+  word-break: break-word
+  transition: opacity 0.25s ease, transform 0.25s ease
+
+  &--anim
+    animation: script-fade 0.35s ease
+
+  code
+    font-family: inherit
+
+@keyframes script-fade
+  0%
+    opacity: 0.35
+    transform: translateY(6px)
+  100%
+    opacity: 1
+    transform: translateY(0)

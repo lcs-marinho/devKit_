@@ -1,0 +1,6 @@
+<span class="tw" [class]="'tw--' + variant()" [attr.aria-label]="text()">
+  <span class="tw__text">{{ displayed() }}</span>
+  @if (cursor()) {
+    <span class="tw__cursor" [class.tw__cursor--idle]="done()" aria-hidden="true">_</span>
+  }
+</span>

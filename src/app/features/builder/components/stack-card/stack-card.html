@@ -1,0 +1,151 @@
+<article
+  class="card"
+  [class.card--selected]="selected()"
+  [class.card--pulse]="selected()"
+  [class.card--expanded]="selected() && hasExtras"
+  (click)="onToggle()"
+  role="button"
+  tabindex="0"
+  (keydown.enter)="onToggle()"
+  (keydown.space)="$event.preventDefault(); onToggle()"
+  [attr.aria-pressed]="selected()"
+>
+  <div class="card__main">
+    <label class="card__check" (click)="$event.stopPropagation()">
+      <input
+        type="checkbox"
+        [checked]="selected()"
+        (change)="onToggle()"
+        [attr.aria-label]="'Select ' + stack().name"
+      />
+      <span class="card__box" aria-hidden="true"></span>
+    </label>
+
+    <img
+      class="card__icon"
+      [src]="stack().icon"
+      [alt]="stack().name"
+      width="28"
+      height="28"
+      loading="lazy"
+    />
+
+    <div class="card__body">
+      <h3 class="card__title">{{ stack().name }}</h3>
+      <p class="card__desc">{{ stack().description }}</p>
+      <div class="card__tags">
+        @for (track of stack().tracks; track track) {
+          <span class="card__tag">{{ trackLabels[track] }}</span>
+        }
+        @if (supportsDocker) {
+          <span class="card__tag card__tag--docker">Via Docker</span>
+        }
+        @if (variants.length) {
+          <span class="card__tag card__tag--bonus">versions</span>
+        }
+        @if (frameworks().length || plugins().length) {
+          <span class="card__tag card__tag--bonus">+ extras</span>
+        }
+      </div>
+    </div>
+
+    @if (stack().docsUrl; as docs) {
+      <a
+        class="card__docs"
+        [href]="docs"
+        target="_blank"
+        rel="noopener noreferrer"
+        (click)="onDocsClick($event)"
+      >
+        docs ↗
+      </a>
+    }
+  </div>
+
+  @if (selected() && hasExtras) {
+    <div class="card__extras" (click)="onExtrasClick($event)" (keydown)="$event.stopPropagation()">
+      @if (variants.length) {
+        <fieldset class="extras__group">
+          <legend>Version</legend>
+          <div class="extras__plugins">
+            @for (variant of variants; track variant.id) {
+              <label class="extras__addon extras__addon--framework">
+                <input
+                  type="radio"
+                  name="variant-{{ stack().id }}"
+                  [checked]="variantId() === variant.id"
+                  (change)="onVariantChange(variant.id, $event)"
+                />
+                <span class="extras__addon-text">
+                  <strong>{{ variant.name }}</strong>
+                  <small>{{ variant.description }}</small>
+                </span>
+              </label>
+            }
+          </div>
+        </fieldset>
+      }
+
+      @if (supportsDocker) {
+        <fieldset class="extras__group">
+          <legend>Install</legend>
+          <div class="extras__modes">
+            <label class="extras__choice">
+              <input
+                type="radio"
+                name="mode-{{ stack().id }}"
+                [checked]="installMode() === 'native'"
+                (change)="onModeChange('native', $event)"
+              />
+              <span>{{ modeLabels.native }}</span>
+            </label>
+            <label class="extras__choice">
+              <input
+                type="radio"
+                name="mode-{{ stack().id }}"
+                [checked]="installMode() === 'docker'"
+                (change)="onModeChange('docker', $event)"
+              />
+              <span>{{ modeLabels.docker }}</span>
+            </label>
+          </div>
+        </fieldset>
+      }
+
+      @for (fw of frameworks(); track fw.id) {
+        <label class="extras__addon extras__addon--framework">
+          <input
+            type="checkbox"
+            [checked]="isAddonSelected(fw.id)"
+            (change)="onAddonToggle(fw.id, $event)"
+          />
+          <span class="extras__addon-text">
+            <strong>{{ fw.name }}</strong>
+            <small>{{ fw.description }}</small>
+          </span>
+        </label>
+      }
+
+      @if (plugins().length) {
+        <fieldset class="extras__group">
+          <legend>Plugins</legend>
+          <div class="extras__plugins">
+            @for (plugin of plugins(); track plugin.id) {
+              <label class="extras__addon">
+                <input
+                  type="checkbox"
+                  [checked]="isAddonSelected(plugin.id)"
+                  (change)="onAddonToggle(plugin.id, $event)"
+                />
+                <span class="extras__addon-text">
+                  <strong>{{ plugin.name }}</strong>
+                  <small>{{ plugin.description }}</small>
+                </span>
+              </label>
+            }
+          </div>
+        </fieldset>
+      }
+    </div>
+  }
+</article>

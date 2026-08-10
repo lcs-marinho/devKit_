@@ -1,0 +1,103 @@
+<div class="builder">
+  <header class="hero">
+    <div class="hero__copy">
+      <p class="hero__brand">
+        <app-typewriter text="devKit" variant="brand" [speed]="90" [cursor]="false" />
+      </p>
+      <h1 class="hero__title">
+        <app-typewriter
+          text="Build your Linux environment"
+          variant="title"
+          [delay]="700"
+          [speed]="45"
+          [cursor]="true"
+        />
+      </h1>
+      <p class="hero__lead">
+        <app-typewriter
+          text="Filter by area, search by name, and pick stacks. Generate a single Bash script for Ubuntu."
+          variant="lead"
+          [delay]="1600"
+          [speed]="18"
+          [cursor]="false"
+        />
+      </p>
+    </div>
+    <app-pixel-scene class="hero__art" />
+  </header>
+
+  <section class="filters" aria-label="Catalog filters">
+    <div class="filters__tabs" role="tablist" aria-label="Areas">
+      @for (filter of store.trackFilters; track filter) {
+        <button
+          type="button"
+          role="tab"
+          class="tab"
+          [class.tab--active]="store.activeTrackFilter() === filter"
+          [attr.aria-selected]="store.activeTrackFilter() === filter"
+          (click)="onFilter(filter)"
+        >
+          {{ filterLabels[filter] }}
+        </button>
+      }
+    </div>
+
+    <label class="search">
+      <span class="search__label">Search</span>
+      <input
+        type="search"
+        class="search__input"
+        placeholder="Search by name…"
+        [ngModel]="store.search()"
+        (ngModelChange)="onSearch($event)"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </label>
+  </section>
+
+  <div class="layout">
+    <section class="catalog" aria-label="Stacks by area">
+      @if (store.visibleTracks().length === 0) {
+        <p class="catalog__empty">No stacks found for this filter.</p>
+      }
+
+      @for (track of store.visibleTracks(); track track) {
+        <div class="track">
+          <div class="track__head">
+            <h2>{{ trackLabels[track] }}</h2>
+            <span class="track__count">{{ stacksFor(track).length }}</span>
+          </div>
+          <div class="catalog__grid">
+            @for (stack of stacksFor(track); track stack.id) {
+              <app-stack-card
+                [stack]="stack"
+                [selected]="store.isSelected(stack.id)"
+                [installMode]="store.installModeFor(stack.id)"
+                [variantId]="store.variantIdFor(stack.id)"
+                [selectedAddonIds]="store.addonIdsFor(stack.id)"
+                [frameworks]="store.frameworksFor(stack)"
+                [plugins]="store.pluginsFor(stack)"
+                (toggled)="onToggle($event)"
+                (installModeChanged)="onInstallMode($event)"
+                (variantChanged)="onVariant($event)"
+                (addonToggled)="onAddon($event)"
+              />
+            }
+          </div>
+        </div>
+      }
+    </section>
+
+    <aside class="sidebar">
+      <app-script-panel />
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <span>devKit · script generated in the browser · Ubuntu</span>
+    <a href="https://github.com/lcs-marinho/devKit" target="_blank" rel="noopener noreferrer">
+      GitHub
+    </a>
+  </footer>
+</div>
