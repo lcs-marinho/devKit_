@@ -14,18 +14,42 @@
   gap: clamp(1rem, 3vw, 2.5rem)
   margin-bottom: 1.35rem
   padding: clamp(1.1rem, 2vw, 1.75rem) clamp(1.1rem, 2vw, 2rem)
-  background: linear-gradient(135deg, #1c1018 0%, #120c14 48%, #22101c 100%)
+  background: linear-gradient(135deg, #3a1528 0%, #1c1018 42%, #120c14 72%, #2a1220 100%)
   border: 3px solid var(--border)
   box-shadow: 8px 8px 0 var(--shadow)
   position: relative
   overflow: hidden
 
+  &::before
+    content: ""
+    position: absolute
+    inset: 0
+    background: radial-gradient(ellipse 70% 80% at 0% 50%, #ff4d9a35 0%, transparent 55%), radial-gradient(ellipse 50% 60% at 100% 0%, #c43d7830 0%, transparent 50%), radial-gradient(circle 90px at 75% 70%, #ff7ab830 0%, transparent 70%)
+    background-size: 120% 120%, 120% 120%, 100% 100%
+    animation: hero-neon 14s ease-in-out infinite alternate
+    pointer-events: none
+
   &::after
     content: ""
     position: absolute
     inset: 0
-    background: repeating-linear-gradient(0deg, transparent, transparent 3px, #ff4d9a08 3px, #ff4d9a08 6px)
+    background: repeating-linear-gradient(0deg, transparent, transparent 3px, #ff4d9a0a 3px, #ff4d9a0a 6px)
     pointer-events: none
+
+@keyframes hero-neon
+  0%
+    background-position: 0% 50%, 100% 0%, 70% 75%
+    opacity: 0.75
+  50%
+    background-position: 15% 40%, 85% 15%, 80% 60%
+    opacity: 1
+  100%
+    background-position: 5% 60%, 95% 5%, 65% 80%
+    opacity: 0.85
+
+@media (prefers-reduced-motion: reduce)
+  .hero::before
+    animation: none
 
 .hero__copy
   position: relative
@@ -42,8 +66,8 @@
 
 .hero__lead
   margin: 0
-  max-width: 52ch
-  min-height: 3.2rem
+  max-width: 58ch
+  min-height: 4.2rem
 
 .hero__art
   position: relative
@@ -64,10 +88,11 @@
   gap: 0.5rem
 
 .tab
-  padding: 0.55rem 0.85rem
+  padding: 0.7rem 1rem
   font-family: var(--font-pixel)
-  font-size: 0.42rem
+  font-size: 0.58rem
   letter-spacing: 0.02em
+  line-height: 1.45
   color: var(--text-muted)
   background: var(--surface)
   border: 3px solid var(--border)
@@ -102,7 +127,10 @@
 
 .search__input
   width: 100%
-  padding: 0.7rem 0.85rem
+  padding: 0.75rem 0.85rem
+  font-family: var(--font-pixel)
+  font-size: 0.48rem
+  line-height: 1.55
   color: var(--text)
   background: var(--surface)
   border: 3px solid var(--border)
@@ -112,6 +140,7 @@
 
   &::placeholder
     color: var(--text-muted)
+    font-family: var(--font-pixel)
 
   &:focus
     border-color: var(--accent)
@@ -120,6 +149,9 @@
 .catalog__empty
   margin: 0 0 1rem
   padding: 1rem 1.1rem
+  font-family: var(--font-pixel)
+  font-size: 0.48rem
+  line-height: 1.7
   color: var(--text-muted)
   background: var(--surface)
   border: 3px dashed var(--border)
